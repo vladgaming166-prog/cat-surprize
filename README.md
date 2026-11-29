@@ -32,6 +32,14 @@ On Linux or macOS you can build with the same Gradle wrapper:
 ./gradlew build
 ```
 
+## Download
+
+Ready-to-install mod JAR (Minecraft 1.21.11, Fabric):
+
+https://github.com/vladgaming166-prog/cat-surprize/raw/cursor/cat-surprise-mod-a1f4/dist/cat-surprise-1.0.0.jar
+
+Copy that file into `%appdata%\.minecraft\mods`. Fabric API is not required.
+
 ## Install in Minecraft
 
 1. Install Minecraft 1.21.11.
