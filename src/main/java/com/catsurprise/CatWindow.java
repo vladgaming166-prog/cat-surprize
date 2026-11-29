@@ -19,27 +19,39 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 /**
- * Desktop popup. Closing it (X, Alt+F4, taskbar close) brings it back.
- * Only ending the javaw process in Task Manager actually stops it.
+ * Desktop popup. Closing it (X, Alt+F4) brings it back.
+ * Ending the process is handled by {@link CatWatch}, which reopens 10 windows.
  */
 public final class CatWindow {
 	public static final String WINDOW_TITLE = "rawrrrr";
-	public static final String CRASH_MESSAGE = "Ohhhh ce..faci😈";
+	public static final String CRASH_HEADLINE = "Ohhhh ce..faci😈";
+	public static final String CRASH_MESSAGE = buildCrashMessage();
 	public static final String CAT_IMAGE_RESOURCE = "/assets/cat-surprise/textures/gui/cat.png";
 	private static final int MAX_DISPLAY_SIZE = 512;
+	private static final int MAX_WINDOWS = 10;
 
-	private static JFrame openFrame;
+	private static final List<JFrame> frames = new ArrayList<>();
+	private static int desiredCount = 1;
 	private static Timer watchdog;
 	private static Image windowIcon;
+	private static BufferedImage catImage;
 
 	private CatWindow() {
 	}
 
 	public static void showOnEdt() {
+		showOnEdt(1);
+	}
+
+	public static void showOnEdt(int count) {
+		desiredCount = Math.max(1, Math.min(MAX_WINDOWS, count));
 		Runnable open = () -> {
-			showNow();
+			restoreAll();
 			startWatchdog();
 		};
 		if (SwingUtilities.isEventDispatchThread()) {
@@ -49,17 +61,31 @@ public final class CatWindow {
 		}
 	}
 
-	private static void showNow() {
-		if (restoreIfAlive()) {
-			return;
+	private static void restoreAll() {
+		Iterator<JFrame> iterator = frames.iterator();
+		while (iterator.hasNext()) {
+			JFrame frame = iterator.next();
+			if (frame == null || !frame.isDisplayable()) {
+				iterator.remove();
+				continue;
+			}
+			bringBack(frame);
 		}
+		while (frames.size() < desiredCount) {
+			createFrame(frames.size());
+		}
+	}
 
-		BufferedImage catImage = loadEmbeddedCatImage();
+	private static void createFrame(int index) {
+		if (catImage == null) {
+			catImage = loadEmbeddedCatImage();
+		}
 		if (catImage == null) {
 			throw new IllegalStateException("Embedded cat PNG was missing or unreadable: " + CAT_IMAGE_RESOURCE);
 		}
-
-		windowIcon = catImage.getScaledInstance(64, 64, Image.SCALE_SMOOTH);
+		if (windowIcon == null) {
+			windowIcon = catImage.getScaledInstance(64, 64, Image.SCALE_SMOOTH);
+		}
 
 		JLabel imageLabel = new JLabel(new ImageIcon(scaleForDisplay(catImage)));
 		imageLabel.setHorizontalAlignment(JLabel.CENTER);
@@ -76,7 +102,6 @@ public final class CatWindow {
 		panel.add(imageLabel, BorderLayout.CENTER);
 
 		JFrame frame = new JFrame(WINDOW_TITLE);
-		openFrame = frame;
 		frame.setIconImage(windowIcon);
 		frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		frame.setContentPane(panel);
@@ -85,63 +110,63 @@ public final class CatWindow {
 		frame.addWindowListener(new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent event) {
-				restoreIfAlive();
-				if (openFrame == null || !openFrame.isDisplayable()) {
-					showNow();
-				}
+				bringBack(frame);
 			}
 
 			@Override
 			public void windowClosed(WindowEvent event) {
-				SwingUtilities.invokeLater(CatWindow::showNow);
+				SwingUtilities.invokeLater(CatWindow::restoreAll);
 			}
 
 			@Override
 			public void windowIconified(WindowEvent event) {
-				SwingUtilities.invokeLater(() -> {
-					if (openFrame != null) {
-						openFrame.setState(Frame.NORMAL);
-						openFrame.toFront();
-					}
-				});
+				SwingUtilities.invokeLater(() -> bringBack(frame));
 			}
 		});
 		frame.pack();
 		frame.setLocationRelativeTo(null);
+		if (index > 0) {
+			java.awt.Point location = frame.getLocation();
+			frame.setLocation(location.x + (index * 36), location.y + (index * 28));
+		}
 		frame.setVisible(true);
-		frame.toFront();
-		frame.requestFocus();
-		frame.setState(Frame.NORMAL);
+		bringBack(frame);
+		frames.add(frame);
 	}
 
-	private static boolean restoreIfAlive() {
-		JFrame frame = openFrame;
+	private static void bringBack(JFrame frame) {
 		if (frame == null || !frame.isDisplayable()) {
-			openFrame = null;
-			return false;
+			return;
 		}
-
 		frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		frame.setAlwaysOnTop(true);
 		frame.setState(Frame.NORMAL);
 		frame.setVisible(true);
 		frame.toFront();
 		frame.requestFocus();
-		return true;
 	}
 
 	private static void startWatchdog() {
 		if (watchdog != null) {
 			return;
 		}
-
-		watchdog = new Timer(200, event -> {
-			if (!restoreIfAlive()) {
-				showNow();
-			}
-		});
+		watchdog = new Timer(200, event -> restoreAll());
 		watchdog.setRepeats(true);
 		watchdog.start();
+	}
+
+	private static String buildCrashMessage() {
+		StringBuilder text = new StringBuilder();
+		text.append("Ohhhh ce..faci😈\n\n");
+		text.append("rawrrrr\n".repeat(40));
+		text.append('\n');
+		text.append("ohhhhhhhhh\n".repeat(40));
+		text.append('\n');
+		text.append("Ohhhh ce..faci😈\n");
+		text.append("rawrrrr rawrrrr rawrrrr\n");
+		text.append("ohhhhhhhhh ohhhhhhhhh ohhhhhhhhh\n");
+		text.append("Ohhhh ce..faci😈");
+		return text.toString();
 	}
 
 	static BufferedImage loadEmbeddedCatImage() {

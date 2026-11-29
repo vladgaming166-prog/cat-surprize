@@ -53,7 +53,7 @@ public final class CatOverlay {
 
 		Font font = screen.getFont();
 		drawCentered(graphics, font, CatWindow.WINDOW_TITLE, width, y + size + 10, 0xFF3030);
-		drawCentered(graphics, font, CatWindow.CRASH_MESSAGE, width, y + size + 24, 0xFFC8C8C8);
+		drawCentered(graphics, font, CatWindow.CRASH_HEADLINE, width, y + size + 24, 0xFFC8C8C8);
 	}
 
 	private static void drawCentered(GuiGraphics graphics, Font font, String text, int screenWidth, int y, int color) {
