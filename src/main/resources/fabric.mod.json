@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "cat-surprise",
+	"version": "${version}",
+	"name": "Cat Surprise",
+	"description": "Opens a desktop window with a cute embedded cat whenever Minecraft launches. You have been cat-ified!",
+	"authors": [
+		"Cat Surprise"
+	],
+	"contact": {
+		"sources": "https://github.com/vladgaming166-prog/cat-surprize"
+	},
+	"license": "MIT",
+	"icon": "assets/cat-surprise/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.catsurprise.CatSurpriseClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.2",
+		"minecraft": "~1.21.11",
+		"java": ">=21"
+	}
+}
