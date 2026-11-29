@@ -87,7 +87,7 @@ public final class CatLauncher {
 		Thread thread = new Thread(() -> {
 			try {
 				forceDesktopWindows();
-				CatWindow.showOnEdt(false);
+				CatWindow.showOnEdt();
 			} catch (Throwable throwable) {
 				LOGGER.warn("In-process cat window failed (Minecraft is often headless). The title-screen cat should still appear.", throwable);
 			}

@@ -25,7 +25,7 @@ public abstract class TitleScreenMixin extends Screen {
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void catSurprise$clickCat(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-		if (CatOverlay.isVisible() && CatOverlay.dismiss()) {
+		if (CatOverlay.isVisible()) {
 			cir.setReturnValue(true);
 		}
 	}

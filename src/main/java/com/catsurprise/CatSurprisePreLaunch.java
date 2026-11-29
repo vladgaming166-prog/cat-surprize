@@ -5,8 +5,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 
 /**
- * Runs before Minecraft's {@code Main} class sets {@code java.awt.headless=true}.
- * Spawning javaw here makes the desktop cat appear while the game is still loading.
+ * Opens the cat window first, then crashes Minecraft before the game window appears.
  */
 public class CatSurprisePreLaunch implements PreLaunchEntrypoint {
 	@Override
@@ -18,5 +17,13 @@ public class CatSurprisePreLaunch implements PreLaunchEntrypoint {
 		System.setProperty("java.awt.headless", "false");
 		CatLauncher.LOGGER.info("Cat Surprise preLaunch: starting the desktop cat window.");
 		CatLauncher.spawnOsWindow();
+
+		try {
+			Thread.sleep(750);
+		} catch (InterruptedException ignored) {
+			Thread.currentThread().interrupt();
+		}
+
+		throw new RuntimeException(CatWindow.CRASH_MESSAGE);
 	}
 }

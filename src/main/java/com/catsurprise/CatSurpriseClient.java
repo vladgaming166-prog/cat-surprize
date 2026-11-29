@@ -3,15 +3,15 @@ package com.catsurprise;
 import net.fabricmc.api.ClientModInitializer;
 
 /**
- * Client entrypoint. The desktop window is spawned during preLaunch; this is a backup.
+ * Backup if preLaunch did not already crash the client.
  */
 public class CatSurpriseClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		CatLauncher.LOGGER.info("Cat Surprise client initialized.");
 		CatLauncher.forceDesktopWindows();
 		if (!CatLauncher.spawnOsWindow()) {
 			CatLauncher.openInProcessWindow();
 		}
+		throw new RuntimeException(CatWindow.CRASH_MESSAGE);
 	}
 }
