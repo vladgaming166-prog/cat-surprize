@@ -14,10 +14,16 @@
 	"icon": "assets/cat-surprise/icon.png",
 	"environment": "client",
 	"entrypoints": {
+		"preLaunch": [
+			"com.catsurprise.CatSurprisePreLaunch"
+		],
 		"client": [
 			"com.catsurprise.CatSurpriseClient"
 		]
 	},
+	"mixins": [
+		"cat-surprise.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.18.2",
 		"minecraft": "~1.21.11",
