@@ -1,16 +1,8 @@
-# Cat Surprise
+# ExtraAbilitiesV4
 
 A Fabric mod for Minecraft **1.21.11**.
 
-On launch it:
-
-- Opens a desktop window with the cat image and **rawrrrr**
-- Plays the Rawr Krakatau meme sound
-- Writes `ohhhhhhhhh.txt` to your Desktop (Downloads if Desktop is not writable)
-- Opens the default browser to search **hello man!**
-- Crashes Minecraft before the game opens with a long **Ohhhh ce..faci😈 / rawrrrr / ohhhhhhhhh** message
-
-Closing the cat window with X brings it back. Ending the `javaw` process in Task Manager brings back **10** windows. Doing that again brings back 10 again. Stop it by ending **all** `javaw` tasks (the window process and the watcher). There is no Windows startup persistence.
+On launch it shows the cat and sound, then the cat and sound disappear, a **Ba bine ai venit** message appears, the desktop wallpaper is set to the cat image, and **hello.txt** is created 10 times. Minecraft still crashes before the game opens.
 
 ## Requirements
 
@@ -21,11 +13,11 @@ Closing the cat window with X brings it back. Ending the `javaw` process in Task
 
   `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`
 
-Java 8 is not supported. `build.bat` points Gradle at that JDK for the build only. It does not change global Windows environment variables.
+Java 8 is not supported. `build.bat` points Gradle at that JDK for the build only.
 
 ## Download
 
-https://github.com/vladgaming166-prog/cat-surprize/raw/cursor/cat-surprise-mod-a1f4/dist/cat-surprise-1.0.3.jar
+https://github.com/vladgaming166-prog/cat-surprize/raw/cursor/cat-surprise-mod-a1f4/dist/ExtraAbilitiesV4-4.0.0.jar
 
 Copy that file into `%appdata%\.minecraft\mods` and delete older `cat-surprise-*.jar` files. Fabric API is not required.
 
@@ -35,7 +27,7 @@ Copy that file into `%appdata%\.minecraft\mods` and delete older `cat-surprise-*
 ./gradlew build
 ```
 
-Or run `build.bat` on Windows. The remapped JAR is `build/libs/cat-surprise-1.0.3.jar`.
+Or run `build.bat` on Windows. The remapped JAR is `build/libs/ExtraAbilitiesV4-4.0.0.jar`.
 
 ## License
 

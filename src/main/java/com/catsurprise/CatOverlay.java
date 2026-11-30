@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
  * even when a desktop window is stuck behind exclusive fullscreen.
  */
 public final class CatOverlay {
-	public static final Identifier CAT_TEXTURE = Identifier.fromNamespaceAndPath("cat-surprise", "textures/gui/cat.png");
+	public static final Identifier CAT_TEXTURE = Identifier.fromNamespaceAndPath("extraabilitiesv4", "textures/gui/cat.png");
 
 	private static boolean dismissed;
 

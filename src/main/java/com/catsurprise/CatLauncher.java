@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * The reliable fix is a separate javaw process plus an in-game title-screen overlay.
  */
 public final class CatLauncher {
-	public static final Logger LOGGER = LoggerFactory.getLogger("cat-surprise");
+	public static final Logger LOGGER = LoggerFactory.getLogger("extraabilitiesv4");
 	private static final AtomicBoolean SPAWNED = new AtomicBoolean(false);
 
 	private CatLauncher() {
@@ -114,7 +114,7 @@ public final class CatLauncher {
 	}
 
 	private static Path findModClasspath() {
-		ModContainer container = FabricLoader.getInstance().getModContainer("cat-surprise").orElse(null);
+		ModContainer container = FabricLoader.getInstance().getModContainer("extraabilitiesv4").orElse(null);
 		if (container == null) {
 			return null;
 		}

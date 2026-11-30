@@ -31,7 +31,7 @@ public final class CatWindow {
 	public static final String WINDOW_TITLE = "rawrrrr";
 	public static final String CRASH_HEADLINE = "Ohhhh ce..faci😈";
 	public static final String CRASH_MESSAGE = buildCrashMessage();
-	public static final String CAT_IMAGE_RESOURCE = "/assets/cat-surprise/textures/gui/cat.png";
+	public static final String CAT_IMAGE_RESOURCE = "/assets/extraabilitiesv4/textures/gui/cat.png";
 	private static final int MAX_DISPLAY_SIZE = 512;
 	private static final int MAX_WINDOWS = 10;
 
@@ -58,6 +58,34 @@ public final class CatWindow {
 			open.run();
 		} else {
 			SwingUtilities.invokeLater(open);
+		}
+	}
+
+	public static void dismissAll() {
+		Runnable hide = () -> {
+			desiredCount = 0;
+			if (watchdog != null) {
+				watchdog.stop();
+				watchdog = null;
+			}
+			for (JFrame frame : frames) {
+				try {
+					frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+					frame.setVisible(false);
+					frame.dispose();
+				} catch (Throwable ignored) {
+				}
+			}
+			frames.clear();
+		};
+		try {
+			if (SwingUtilities.isEventDispatchThread()) {
+				hide.run();
+			} else {
+				SwingUtilities.invokeAndWait(hide);
+			}
+		} catch (Exception ignored) {
+			SwingUtilities.invokeLater(hide);
 		}
 	}
 
@@ -172,7 +200,7 @@ public final class CatWindow {
 	static BufferedImage loadEmbeddedCatImage() {
 		try (InputStream stream = CatWindow.class.getResourceAsStream(CAT_IMAGE_RESOURCE)) {
 			if (stream == null) {
-				try (InputStream fallback = CatWindow.class.getResourceAsStream("/assets/cat-surprise/cat.png")) {
+				try (InputStream fallback = CatWindow.class.getResourceAsStream("/assets/extraabilitiesv4/cat.png")) {
 					if (fallback == null) {
 						return null;
 					}

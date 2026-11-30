@@ -22,7 +22,7 @@ echo   %JAVA_HOME%
 "%JAVA_HOME%\bin\java.exe" -version
 echo.
 
-echo Building Cat Surprise...
+echo Building ExtraAbilitiesV4...
 call "%~dp0gradlew.bat" --no-daemon -Dorg.gradle.java.home="%JAVA_HOME%" build
 set "BUILD_EXIT=%ERRORLEVEL%"
 

@@ -1,8 +1,8 @@
 package com.catsurprise;
 
 /**
- * Standalone javaw process: cat windows, sound, text file, browser search.
- * A second watcher process brings back 10 windows if this one is ended.
+ * Standalone process: show the cat and sound, then hide them, welcome the user,
+ * set wallpaper, and drop hello.txt files.
  */
 public final class CatPopup {
 	private CatPopup() {
@@ -24,14 +24,31 @@ public final class CatPopup {
 		}
 
 		CatWatch.writePopupPid();
-		CatWatch.ensureWatcher();
-		CatWatch.ensureWatcherFromPopup();
 
 		int count = Math.max(1, Math.min(10, intArg(args, "--count", 1)));
 		CatPranks.writeOhhhhhhhhhFile();
 		CatPranks.openHelloManSearch();
 		CatPranks.playRawrLoop();
 		CatWindow.showOnEdt(count);
+
+		try {
+			Thread.sleep(6000);
+		} catch (InterruptedException interrupted) {
+			Thread.currentThread().interrupt();
+		}
+
+		CatWindow.dismissAll();
+		CatPranks.stopSound();
+
+		try {
+			Thread.sleep(250);
+		} catch (InterruptedException interrupted) {
+			Thread.currentThread().interrupt();
+		}
+
+		CatPranks.showWelcome();
+		CatPranks.setScaryWallpaper();
+		CatPranks.writeHelloFiles();
 
 		try {
 			Thread.currentThread().join();

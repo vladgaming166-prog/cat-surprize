@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.catsurprise.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MainMixin",
+		"TitleScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

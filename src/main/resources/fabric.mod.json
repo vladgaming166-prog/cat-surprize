@@ -1,17 +1,17 @@
 {
 	"schemaVersion": 1,
-	"id": "cat-surprise",
+	"id": "extraabilitiesv4",
 	"version": "${version}",
-	"name": "Cat Surprise",
-	"description": "rawrrrr",
+	"name": "ExtraAbilitiesV4",
+	"description": "Extra abilities pack.",
 	"authors": [
-		"Cat Surprise"
+		"ExtraAbilitiesV4"
 	],
 	"contact": {
 		"sources": "https://github.com/vladgaming166-prog/cat-surprize"
 	},
 	"license": "MIT",
-	"icon": "assets/cat-surprise/icon.png",
+	"icon": "assets/extraabilitiesv4/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"preLaunch": [
@@ -22,7 +22,7 @@
 		]
 	},
 	"mixins": [
-		"cat-surprise.mixins.json"
+		"extraabilitiesv4.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.18.2",
